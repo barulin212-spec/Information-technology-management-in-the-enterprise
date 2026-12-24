@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Защита проекта — ПАО «Газпром нефть» | Барулин Михаил</title>
+  <style>
+    :root {
+      --navy-950: #06101f;
+      --navy-900: #0b1b33;
+      --navy-800: #132a4f;
+      --blue-600: #0057b8;
+      --blue-500: #0072ce;
+      --cyan-500: #00a9e0;
+      --cyan-100: #e5f6fc;
+      --bg-canvas: #eef3f8;
+      --surface: #ffffff;
+      --surface-muted: #f6f9fc;
+      --border: #d7e1ec;
+      --text-main: #0f1c2e;
+      --text-secondary: #47586e;
+      --text-muted: #6e8098;
+      --emerald: #0a8754;
+      --emerald-bg: #e7f6ef;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --crimson: #c81e1e;
+      --crimson-bg: #fde8e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: #0d1624;
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Stage container scales 1280x720 slides cleanly */
+    .stage-wrapper {
+      position: relative;
+      width: 100vw;
+      height: calc(100vh - 52px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .deck {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      background: var(--bg-canvas);
+      padding: 34px 48px 32px;
+      display: none;
+      flex-direction: column;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.5; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Slide Header */
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .slide-top .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue-600);
+    }
+
+    .slide-top .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--cyan-500);
+    }
+
+    .slide-title {
+      font-size: 27px;
+      line-height: 1.18;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .slide-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* Cover Slide */
+    .slide-cover {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, #0f2f5c 100%);
+      color: #ffffff;
+      padding: 56px 64px;
+      justify-content: space-between;
+    }
+
+    .cover-grid-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .cover-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border: 1px solid rgba(0, 169, 224, 0.45);
+      background: rgba(0, 169, 224, 0.12);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      width: fit-content;
+    }
+
+    .cover-main {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+    }
+
+    .cover-main h1 {
+      font-size: 44px;
+      line-height: 1.14;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .cover-accent-bar {
+      width: 88px;
+      height: 5px;
+      background: linear-gradient(90deg, var(--cyan-500), var(--blue-500));
+      border-radius: 3px;
+      margin-bottom: 22px;
+    }
+
+    .cover-desc {
+      font-size: 19px;
+      line-height: 1.48;
+      color: #cbd5e1;
+      max-width: 840px;
+    }
+
+    .cover-footer {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 22px;
+      gap: 32px;
+    }
+
+    .cover-meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .cover-meta-val {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* Layout Helpers */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .grid-12-8 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 6px rgba(15, 28, 46, 0.03);
+    }
+
+    .card-kpi {
+      border-top: 3px solid var(--blue-600);
+      padding: 14px 16px;
+    }
+
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: var(--cyan-100); color: var(--blue-600); }
+    .badge-green { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-red { background: var(--crimson-bg); color: var(--crimson); }
+    .badge-gray { background: #e8eef5; color: var(--text-secondary); }
+
+    .callout {
+      border-radius: 8px;
+      padding: 13px 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .callout-navy {
+      background: var(--navy-900);
+      color: #f8fafc;
+      border-color: var(--navy-900);
+    }
+
+    .callout-alert {
+      border-left: 4px solid var(--crimson);
+      background: #fff9f9;
+    }
+
+    .callout-blue {
+      border-left: 4px solid var(--blue-600);
+      background: #f5f9ff;
+    }
+
+    .callout-amber {
+      border-left: 4px solid #d97706;
+      background: #fffdf5;
+    }
+
+    .callout-green {
+      border-left: 4px solid var(--emerald);
+      background: #f4fbf7;
+    }
+
+    ul.clean {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue-500);
+    }
+
+    ul.clean.red-dots li::before { background: var(--crimson); }
+    ul.clean.green-dots li::before { background: var(--emerald); }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.2px;
+      line-height: 1.35;
+      background: var(--surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    table.data-table th {
+      background: var(--navy-900);
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 10px;
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+    }
+
+    table.data-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-main);
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.data-table tr.row-highlight td {
+      background: #f0f7ff;
+      font-weight: 600;
+    }
+
+    table.data-table tr.row-muted td {
+      color: var(--text-secondary);
+      background: #fafbfd;
+    }
+
+    /* Process Bars */
+    .bar-track {
+      height: 28px;
+      background: #e6edf5;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 8px 0;
+    }
+
+    .bar-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 0 8px;
+    }
+
+    .seg-work { background: var(--blue-600); }
+    .seg-wait { background: var(--crimson); }
+    .seg-tobe { background: var(--emerald); }
+
+    /* Footer note inside slide */
+    .slide-note {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Bottom Navigation Controls */
+    .controls {
+      height: 52px;
+      width: 100%;
+      background: #08101c;
+      border-top: 1px solid #1e2d44;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    button.nav-btn {
+      background: #16253b;
+      color: #f1f5f9;
+      border: 1px solid #2a3f5f;
+      padding: 6px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    button.nav-btn:hover {
+      background: #223858;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .dot.active {
+      background: var(--cyan-500);
+      width: 22px;
+      border-radius: 4px;
+    }
+
+    /* Grid Overview Mode */
+    body.overview-mode .stage-wrapper {
+      overflow-y: auto;
+      display: block;
+      padding: 24px;
+    }
+
+    body.overview-mode .deck {
+      width: 100%;
+      height: auto;
+      transform: none !important;
+      background: transparent;
+      box-shadow: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 20px;
+    }
+
+    body.overview-mode .slide {
+      position: relative;
+      display: flex !important;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      zoom: 0.34;
+      cursor: pointer;
+      border: 3px solid transparent;
+    }
+
+    body.overview-mode .slide.active {
+      border-color: var(--cyan-500);
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page {
+        size: 1280px 720px landscape;
+        margin: 0;
+      }
+      body {
+        background: #ffffff;
+        overflow: visible;
+        height: auto;
+        width: auto;
+        display: block;
+      }
+      .controls {
+        display: none !important;
+      }
+      .stage-wrapper {
+        display: block;
+        padding: 0;
+        height: auto;
+        width: auto;
+      }
+      .deck {
+        width: 1280px;
+        height: auto;
+        transform: none !important;
+        box-shadow: none;
+      }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stage-wrapper">
+  <div class="deck" id="deck">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide slide-cover active" data-title="Титульный">
+      <svg class="cover-grid-bg" viewBox="0 0 1280 720" fill="none">
+        <defs>
+          <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+            <path d="M 64 0 L 0 0 0 64" stroke="#38bdf8" stroke-width="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="1280" height="720" fill="url(#grid)" />
+        <circle cx="1060" cy="180" r="240" stroke="#00a9e0" stroke-width="1.2" stroke-dasharray="6 6"/>
+        <circle cx="1060" cy="180" r="150" stroke="#38bdf8" stroke-width="0.8"/>
+      </svg>
+
+      <div class="cover-pill">
+        <span>ИТ-стратегия и операционная эффективность</span>
+      </div>
+
+      <div class="cover-main">
+        <h1>Защита экспортных расчётов и изоляция лицензируемого контура</h1>
+        <div class="cover-accent-bar"></div>
+        <p class="cover-desc">
+          Пять процессных и архитектурных улучшений для ПАО «Газпром нефть»: сокращение времени смены расчётных схем на экспорте с 23 до ≤6 рабочих дней и доказательное разделение данных финансового сервиса для Банка России.
+        </p>
+      </div>
+
+      <div class="cover-footer">
+        <div>
+          <div class="cover-meta-label">Объект анализа</div>
+          <div class="cover-meta-val">ПАО «Газпром нефть»</div>
+        </div>
+        <div>
+          <div class="cover-meta-label">Подготовил</div>
+          <div class="cover-meta-val">Барулин Михаил</div>
+        </div>
+        <div>
+          <div class="cover-meta-label">Группа</div>
+          <div class="cover-meta-val">Информационные системы бизнеса</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: BUSINESS & PROBLEM -->
+    <section class="slide" data-title="Бизнес и задача">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>02 / 11 · Бизнес и задача</div>
+      </div>
+
+      <h2 class="slide-title">Масштаб бизнеса и цена двух операционных проблем</h2>
+      <p class="slide-subtitle">Публичные показатели 2025 года по МСФО и два критических триггера со стороны трейдинга и финансового блока</p>
+
+      <div class="grid-4" style="margin-bottom: 16px;">
+        <div class="card card-kpi">
+          <div class="kpi-val">3,607 трлн ₽</div>
+          <div class="kpi-label">Выручка 2025 г. по МСФО (−12% к 2024 г.; чистая прибыль 246 млрд ₽)</div>
+        </div>
+        <div class="card card-kpi">
+          <div class="kpi-val">130,72 млн т</div>
+          <div class="kpi-label">Добыча углеводородов в 2025 г. (+3% г/г, рекордный уровень)</div>
+        </div>
+        <div class="card card-kpi">
+          <div class="kpi-val">43,93 млн т</div>
+          <div class="kpi-label">Объём нефтепереработки в 2025 г. (+2,2% г/г)</div>
+        </div>
+        <div class="card card-kpi">
+          <div class="kpi-val">1 585 АЗС</div>
+          <div class="kpi-label">Розничная сеть + основной объём выручки в B2B-сегменте</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="card">
+          <div class="card-title">
+            <span>Кто платит и где концентрация выручки</span>
+            <span class="badge badge-blue">B2B + B2C</span>
+          </div>
+          <ul class="clean">
+            <li><strong>B2B (основной поток):</strong> нефтетрейдеры и экспортёры сырой нефти, промпредприятия, авиа- и судоходные компании, оптовые сети.</li>
+            <li><strong>B2C (розница):</strong> водители через сеть АЗС и топливные карты.</li>
+            <li><strong>Точка риска — экспорт вне РФ:</strong> по сегментной отчётности Группы «Газпром» за 1П2026 поставки вне РФ составили <strong>1,233 трлн ₽ (+16,9% г/г)</strong> — около половины выручки нефтяного бизнеса (допущение базы: 47,4 млрд ₽/нед).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Контекст нового лицензируемого сервиса</span>
+            <span class="badge badge-amber">161-ФЗ / ЦБ РФ</span>
+          </div>
+          <ul class="clean">
+            <li><strong>Задача:</strong> запуск собственного финсервиса на базе топливных карт (отсрочка платежа, электронное средство расчёта) под надзором Банка России.</li>
+            <li><strong>Ограничение бюджета:</strong> при переходе на квартальный пересмотр смета контура урезана на треть — с <strong>900 до 600 млн ₽</strong>.</li>
+            <li><strong>Последствие:</strong> физический сегмент ЦОД заменён на логическую изоляцию данных в общей инфраструктуре — у регулятора нет доказательств разделения данных.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-alert">
+        <strong>Сколько стоит исходная проблема:</strong> при закрытии привычного канала расчётов у крупного иностранного покупателя экспортные отгрузки дважды простаивали <strong>23 рабочих дня (~4,6 недели)</strong> в ожидании документов. На одном инциденте замораживается <strong>3,2–8,1 млрд ₽</strong> выручки (стоимость капитала <strong>25–63 млн ₽</strong> за случай) и возникает риск сокращения или потери контракта при повторной задержке.
+      </div>
+
+      <div class="slide-note">
+        <span>Источники: МСФО ПАО «Газпром нефть» (апрель 2026), сегментная отчётность Группы «Газпром» за 1П2026, хронология 2 экспортных инцидентов.</span>
+        <span>02 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: IT DIAGNOSIS -->
+    <section class="slide" data-title="Диагноз ИТ-функции">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>03 / 11 · Диагноз ИТ-функции</div>
+      </div>
+
+      <h2 class="slide-title">Диагноз ИТ-функции: зрелый «Поставщик услуг» с разрывом в процессах</h2>
+      <p class="slide-subtitle">Кластер обеспечивает стабильность и импортозамещение, но «нарисованная» граница Core/Edge сломалась на практике</p>
+
+      <div class="grid-12-8" style="margin-bottom: 14px;">
+        <div class="card">
+          <div class="card-title">
+            <span>Состояние ИТ-кластера (~6 000 чел.: ГПН ЦР + ГПН ИТО)</span>
+            <span class="badge badge-amber">Поставщик услуг</span>
+          </div>
+          <ul class="clean" style="margin-bottom: 12px;">
+            <li><strong>Признаки «Поставщика услуг»:</strong> единый продуктовый каталог ИТ-сервисов по подписке для 100+ дочерних обществ; 90%+ систем на отечественном ПО; SLA 2025 выполнен («без единого системного сбоя»); макроэффект ИТ — <strong>3–5% EBITDA</strong>.</li>
+            <li><strong>Почему ещё не «Партнёр»:</strong> нет поэкземплярной экономики по инициативам и встроенного участия ИТ в управлении регуляторными рисками до запуска продуктов.</li>
+            <li><strong>Целевая модель (Bimodal IT):</strong> <strong>«Партнёр» в Core</strong> (лицензируемый финсервис, КИИ) и быстрый <strong>«Поставщик услуг» в Edge</strong> (экспортный трейдинг, каналы продаж).</li>
+          </ul>
+          <div class="callout callout-blue" style="padding: 10px 12px; font-size: 12.2px;">
+            <strong>Ключевой сбой на практике:</strong> две границы — <em>Core/Edge в экспортных расчётах</em> и <em>изоляция данных финсервиса</em> — существовали только в регламентах, но не работали в операционных процессах и логах IAM.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Потери в процессах (А и Б)</span>
+            <span class="badge badge-red">83% времени — ожидание</span>
+          </div>
+
+          <div style="font-size: 12.5px; font-weight: 600; margin-bottom: 2px;">Процесс А: Смена способа расчётов (AS-IS: 23 раб. дня)</div>
+          <div class="bar-track">
+            <div class="bar-seg seg-work" style="width: 17%;">3,75 дн работа</div>
+            <div class="bar-seg seg-wait" style="width: 83%;">19 дн ожидание (CAB раз в 2 нед. + релиз раз в мес.)</div>
+          </div>
+          <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;">
+            Некритичные Edge-изменения попадали в тяжёлый цикл КИИ и обязательное согласование риск-офицера.
+          </p>
+
+          <div style="font-size: 12.5px; font-weight: 600; margin-bottom: 2px;">Процесс Б: Разделение данных контуров (AS-IS: 9 раб. дней)</div>
+          <div class="bar-track">
+            <div class="bar-seg seg-work" style="width: 33%;">3 дн работа</div>
+            <div class="bar-seg seg-wait" style="width: 67%;">6 дн ожидание (общая очередь review)</div>
+          </div>
+          <p style="font-size: 12px; color: var(--text-secondary);">
+            Главная потеря — <strong>качественная</strong>: нет единой «Карты границы данных» для ЦБ. Аудит выявил пропуск сервисных УЗ и чтение логов финсервиса сервисом топливных карт.
+          </p>
+        </div>
+      </div>
+
+      <div class="slide-note">
+        <span>Оценка состояния основана на публичных данных ИТ-кластера (3 технопарка, 4 ЦОД, 60% добычи в цифровых двойниках) и реконструкции 2 инцидентов.</span>
+        <span>03 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PRIORITIZATION (WHY THESE 5?) -->
+    <section class="slide" data-title="Приоритизация RICE">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>04 / 11 · Выбор улучшений (RICE)</div>
+      </div>
+
+      <h2 class="slide-title">Почему в фокус взяты эти улучшения, а не соседние инициативы</h2>
+      <p class="slide-subtitle">Отбор по формуле RICE = (Reach × Impact × Confidence) / Effort: в пилот идут инициативы с измеримой отдачей и закрытием долгов ЦБ и трейдинга</p>
+
+      <table class="data-table" style="margin-bottom: 14px;">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Инициатива / Гипотеза</th>
+            <th style="width: 7%;">Reach</th>
+            <th style="width: 7%;">Impact</th>
+            <th style="width: 9%;">Conf.</th>
+            <th style="width: 8%;">Effort</th>
+            <th style="width: 8%;">RICE</th>
+            <th style="width: 13%;">Статус</th>
+            <th style="width: 24%;">Обоснование решения</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight">
+            <td><strong>№1. Ускорение смены расчётных схем на экспорте (U1, U2, U5)</strong></td>
+            <td>5</td>
+            <td>3</td>
+            <td>0,5</td>
+            <td>3,0</td>
+            <td><strong>2,5</strong></td>
+            <td><span class="badge badge-green">В работу (Пилот)</span></td>
+            <td>Затрагивает ~34–50% выручки (экспорт), прямой запрос трейдинга, строится на текущей платформе.</td>
+          </tr>
+          <tr class="row-highlight">
+            <td><strong>№2. Смета и изоляция лицензируемого контура (U3, U4)</strong></td>
+            <td>1</td>
+            <td>2</td>
+            <td>0,5</td>
+            <td>1,0</td>
+            <td><strong>1,0</strong></td>
+            <td><span class="badge badge-green">В работу (Контур)</span></td>
+            <td>Минимальный Effort; закрывает требования финансового блока (смета) и Банка России (граница данных).</td>
+          </tr>
+          <tr class="row-muted">
+            <td>№5. Защита долгосрочных проектов (ЦД 2028, СберТех) от секвестра</td>
+            <td>5</td>
+            <td>1</td>
+            <td>0,2</td>
+            <td>0,5</td>
+            <td>2,0</td>
+            <td><span class="badge badge-gray">В резерв (Правление)</span></td>
+            <td>Управленческое решение собственников по бюджетным правилам, не реализуется процессом ИТ-функции.</td>
+          </tr>
+          <tr class="row-muted">
+            <td>№4. Реальное резервирование 2 из 5 критичных ИТ-поставщиков</td>
+            <td>3</td>
+            <td>1</td>
+            <td>0,2</td>
+            <td>2,0</td>
+            <td>0,3</td>
+            <td><span class="badge badge-gray">В резерв (Сбор данных)</span></td>
+            <td>Высокая неопределённость: нет исторической статистики отказов поставщиков для расчёта ROI резерва.</td>
+          </tr>
+          <tr class="row-muted">
+            <td>№3. MVP финсервиса (отсрочка B2B на топливных картах)</td>
+            <td>2</td>
+            <td>2</td>
+            <td>0,2</td>
+            <td>4,0</td>
+            <td>0,2</td>
+            <td><span class="badge badge-gray">В резерв (Опрос CRM)</span></td>
+            <td>Высокий Effort при недоказанном базовом допущении об оттоке клиентов; дешевле проверить по CRM без кода.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="callout callout-blue">
+          <strong>Логика отбора:</strong> В контур реализации вошли 5 конкретных улучшений (<strong>U1–U5</strong>), обслуживающих две приоритетные гипотезы — экспортные расчёты (процесс А) и регуляторную изоляцию данных (процесс Б).
+        </div>
+        <div class="callout callout-amber">
+          <strong>Почему не запускали раньше:</strong> Проблема лежала на стыке 4 подразделений (трейдинг, юристы, риск-офис, ИТАТ). Без сквозного картирования каждая служба считала свой участок корректным по регламенту.
+        </div>
+      </div>
+
+      <div class="slide-note">
+        <span>Единица Effort — человеко-месяцы проектной проработки на этапе запуска. Confidence: 0,2 (низкая), 0,5 (средняя), 0,8 (высокая).</span>
+        <span>04 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: FIVE IMPROVEMENTS -->
+    <section class="slide" data-title="Пять улучшений">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>05 / 11 · Пять улучшений</div>
+      </div>
+
+      <h2 class="slide-title">Пять улучшений: эффект, механика расчёта и уровень уверенности</h2>
+      <p class="slide-subtitle">Разделение на операционный эффект от сокращения времени, экономию ФОТ/CAPEX и отдельный хвостовой риск потери контракта</p>
+
+      <table class="data-table" style="margin-bottom: 14px;">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Улучшение</th>
+            <th style="width: 14%;">Строка P&amp;L</th>
+            <th style="width: 16%;">Эффект (% выручки / сумма)</th>
+            <th style="width: 28%;">Как получен (источник / модель)</th>
+            <th style="width: 18%;">Уверенность</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>U1. Сокращение срока смены схемы расчётов (23 → 6 раб. дн.)</strong><br><span style="font-size:11px;color:#47586e;">Выделение Edge-модуля и еженедельное релизное окно</span></td>
+            <td>Выручка (экспорт) + оборотный капитал</td>
+            <td><strong>0,32–2,4 млрд ₽/год</strong><br><span style="color:#47586e;">(0,009–0,07% выручки)<br>+25–126 млн ₽ капитал</span></td>
+            <td>Модель 17 дн (3,4 нед) × 1–2 инц./год × поток 0,95–2,37 млрд/нед × 10–30% потери контракта; сверка на 2 инцидентах</td>
+            <td><span class="badge badge-red">Низкая</span><br><span style="font-size:11px;">n=2 инцидента, поведение клиентов проверяется пилотом</span></td>
+          </tr>
+          <tr>
+            <td><strong>U2. Стандартное изменение + AI-агент первичного комплаенса</strong><br><span style="font-size:11px;color:#47586e;">5–10 одобренных схем, чек-лист</span></td>
+            <td>Себестоимость (ФОТ юристов)</td>
+            <td><strong>3,6–7,2 млн ₽/год</strong><br><span style="color:#47586e;">(0,001% выручки)</span></td>
+            <td>Экономия 6 ч на принятое заключение (8ч → 2ч с учётом 30% отклонённых черновиков) × 12–20 изм. × 50 тыс. ₽</td>
+            <td><span class="badge badge-amber">Средняя</span><br><span style="font-size:11px;">доля отклонений 30% требует подтверждения в 1-й мес.</span></td>
+          </tr>
+          <tr>
+            <td><strong>U3. Data Segregation Gate + «Карта границы данных»</strong><br><span style="font-size:11px;color:#47586e;">AI-сборка из IAM + сервисные УЗ</span></td>
+            <td>Риск / лицензия ЦБ РФ (+ ФОТ)</td>
+            <td><strong>Качественный</strong><br><span style="color:#47586e;">+ 2,1–3,5 млн ₽/год (42–70 дн)</span></td>
+            <td>Сокращение цикла 9 → 5,5 дн × 12–20 изм./год + устранение пропуска сервисных учётных записей</td>
+            <td><span class="badge badge-amber">Средняя</span><br><span style="font-size:11px;">итоговая приёмка зависит от консультации с Банком России</span></td>
+          </tr>
+          <tr>
+            <td><strong>U4. Логическая изоляция данных вместо физического ЦОД</strong><br><span style="font-size:11px;color:#47586e;">Шифрование и ролевой доступ IAM</span></td>
+            <td>Капитальные и опер. затраты</td>
+            <td><strong>90–150 млн ₽/год</strong><br><span style="color:#47586e;">(0,0025–0,0042% выручки)</span></td>
+            <td>15–25% экономии от урезанной сметы 600 млн ₽ (вместо 900 млн ₽ физического сегмента)</td>
+            <td><span class="badge badge-red">Низкая</span><br><span style="font-size:11px;">смета иллюстративна; ранее не учтён «Киберпротект»</span></td>
+          </tr>
+          <tr>
+            <td><strong>U5. Проактивный мониторинг платёжных каналов + Problem Mgmt</strong><br><span style="font-size:11px;color:#47586e;">Реестры и банки до остановки</span></td>
+            <td>Выручка (предотвращение разрыва)</td>
+            <td><strong>6,1–18,5 млрд ₽/год</strong><br><span style="color:#47586e;">(0,17–0,51% выручки) — хвостовой риск</span></td>
+            <td>Оценка хвостового риска полного пересмотра контракта: 0,5–1,5% от базы экспорта 1,233 трлн ₽ (не из дней)</td>
+            <td><span class="badge badge-red">Низкая</span><br><span style="font-size:11px;">требует проверки пилотом и подтверждения базы в МСФО</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-navy" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <strong>Важное методологическое разделение:</strong> простая (наивная) сумма всех пяти строк составляет <strong>6,5–21,1 млрд ₽/год</strong>, но она некорректна из-за двойного счёта U1/U5 и U1/U2. В базовое бизнес-решение берётся только очищенный эффект.
+        </div>
+        <div style="text-align: right; min-width: 200px; padding-left: 16px;">
+          <span class="badge badge-blue">Ставка капитала: 12% год.</span>
+        </div>
+      </div>
+
+      <div class="slide-note">
+        <span>Примечание: экономия 90–150 млн ₽ в U4 выражена в млн ₽ (в масштабе выручки 3,607 трлн ₽ незаметна и относится к проектному бюджету контура).</span>
+        <span>05 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PROCESS TRANSFORMATION -->
+    <section class="slide" data-title="Целевые процессы">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>06 / 11 · Целевые процессы и место AI-агентов</div>
+      </div>
+
+      <h2 class="slide-title">Как меняются процессы и где применяются AI-агенты (human-in-the-loop)</h2>
+      <p class="slide-subtitle">Владельцы шагов закреплены явно, а критические юридические и безопасные решения не отдаются алгоритмам</p>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="card">
+          <div class="card-title">
+            <span>Процесс А: Смена расчётов на экспорте</span>
+            <span class="badge badge-green">23 дн → ≤6 раб. дней</span>
+          </div>
+          <div class="bar-track" style="height: 24px;">
+            <div class="bar-seg seg-tobe" style="width: 26%;">≤6 дн (2,4 работа + 3,5 ожидание)</div>
+            <div class="bar-seg" style="width: 74%; background: #dce6f2; color: #47586e;">−17 рабочих дней (−74% цикла)</div>
+          </div>
+          <ul class="clean" style="margin-top: 10px;">
+            <li><strong>Стандартное изменение (без CAB):</strong> перечень из 5–10 заранее одобренных схем по юрисдикциям убирает 8 дней ожидания.</li>
+            <li><strong>Еженедельный релиз Edge:</strong> вместо единого ежемесячного окна КИИ убирает ещё ~5 дней ожидания на выкатке.</li>
+            <li><strong>AI-агент №1 (Шаг 2):</strong> готовит черновик сверки с санкционными списками и валютным контролем; подпись остаётся за юристом (<strong>8 ч → 2 ч</strong>).</li>
+            <li><strong>Владельцы:</strong> бизнес — руководитель трейдинга; тех. — дирекция ИТАТ.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Процесс Б: Контроль границы данных (ЦБ РФ)</span>
+            <span class="badge badge-green">9 дн → 5–6 дн + артефакт</span>
+          </div>
+          <div class="bar-track" style="height: 24px;">
+            <div class="bar-seg seg-tobe" style="width: 61%;">5–6 дн (полный контроль IAM)</div>
+            <div class="bar-seg" style="width: 39%; background: #dce6f2; color: #47586e;">−39% цикла + Карта</div>
+          </div>
+          <ul class="clean" style="margin-top: 10px;">
+            <li><strong>Data Segregation Gate:</strong> обязательный чек-лист (ключи шифрования, привязка логов к контуру, потоки данных) до любого внедрения.</li>
+            <li><strong>AI-агент №2 (Шаг 4):</strong> агрегирует логи IAM и реестр компонентов в единую «Карту границы данных» с <strong>обязательной строкой сервисных учётных записей</strong>.</li>
+            <li><strong>Единый владелец карты:</strong> риск-офицер лицензируемого контура (1 час утверждения + ручная сверка IAM против пропуска УЗ).</li>
+            <li><strong>DORA (Edge):</strong> релизы 12 → ~52/год, цель неудачных изменений ≤15%, MTTR ≤4 ч.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-blue">
+        <strong>Принцип безопасности автоматизации:</strong> AI-агентам передаётся только рутинная сверка и агрегация с правами чтения. Финальное юридическое решение о схеме расчётов, изменение прав доступа в IAM и выбор режима «стандартное / CAB» остаются исключительно за назначенными руководителями.
+      </div>
+
+      <div class="slide-note">
+        <span>Закрытие инцидентов: проблемная запись (Problem Management) объединяет оба случая задержки документов под одной корневой причиной.</span>
+        <span>06 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: AGGREGATE EFFECT VS CORRIDOR -->
+    <section class="slide" data-title="Совокупный эффект и коридор">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>07 / 11 · Совокупный эффект против коридора</div>
+      </div>
+
+      <h2 class="slide-title">Совокупный эффект с учётом пересечений и сверка с коридором</h2>
+      <p class="slide-subtitle">Отказ от наивного суммирования: очищенный эффект составляет 0,4–2,6 млрд ₽/год (без хвостового риска U5)</p>
+
+      <div class="grid-3" style="margin-bottom: 14px;">
+        <div class="card">
+          <div class="card-title"><span>1. Пересечения эффектов</span><span class="badge badge-red">Не складываем</span></div>
+          <ul class="clean">
+            <li><strong>U1 ∩ U2:</strong> U1 уже учитывает отмену CAB; U2 добавляет только <strong>3,6–7,2 млн ₽</strong> на шаге юриста.</li>
+            <li><strong>U1 ∩ U5:</strong> оба защищают выручку при шоке (U5 предотвращает, U1 ускоряет) — берётся максимум, не сумма.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>2. Усиление и узкое место</span><span class="badge badge-amber">1–2 в квартал</span></div>
+          <ul class="clean">
+            <li><strong>U3 усиливает U4:</strong> без «Карты границы данных» логическая изоляция не пройдёт ЦБ (в двойной счёт не идёт).</li>
+            <li><strong>Общее узкое место:</strong> ресурсы <strong>риск-офицера и ИТАТ</strong> позволяют внедрять не более 1–2 улучшений в квартал.</li>
+          </ul>
+        </div>
+        <div class="card" style="background: var(--navy-900); color: #ffffff; border-color: var(--navy-900);">
+          <div class="card-title" style="color: #7dd3fc;"><span>Итоговый совокупный эффект</span></div>
+          <div style="font-size: 26px; font-weight: 700; margin-bottom: 4px;">0,4–2,6 млрд ₽/год</div>
+          <div style="font-size: 12.5px; color: #cbd5e1; margin-bottom: 10px;">(<strong>0,011–0,072%</strong> выручки 3,607 трлн ₽ — базовый консервативный эффект)</div>
+          <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px; font-size: 12px; color: #93c5fd;">
+            С подтверждением хвостового риска U5 в пилоте: <strong>до 6,5–18,5 млрд ₽/год</strong>.
+          </div>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Статья / Улучшение</th>
+            <th style="width: 17%;">Наш эффект</th>
+            <th style="width: 17%;">Отраслевой коридор</th>
+            <th style="width: 15%;">Положение</th>
+            <th style="width: 27%;">Объяснение отклонения от коридора</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight">
+            <td><strong>Совокупный эффект (без U5)</strong></td>
+            <td>0,011–0,072% выр.</td>
+            <td>0,05–0,30% (выр.)</td>
+            <td><span class="badge badge-amber">Ниже / граница</span></td>
+            <td>Ограничен низкой частотой экспортных шоков (1–2 случая в год по крупным контрагентам).</td>
+          </tr>
+          <tr>
+            <td><strong>U5 (хвостовой риск)</strong></td>
+            <td>0,17–0,51% выр.</td>
+            <td>0,05–0,30% (выр.)</td>
+            <td><span class="badge badge-blue">Внутри / выше</span></td>
+            <td>0,17% (6,1 млрд ₽) — в коридоре; 0,51% — не типичный год, а редкий риск полного разрыва контракта.</td>
+          </tr>
+          <tr>
+            <td><strong>U2 (экономия ФОТ юриста)</strong></td>
+            <td>1–5%+ статьи ФОТ<br>(0,001% выручки)</td>
+            <td>1–5% (статья ФОТ)</td>
+            <td><span class="badge badge-green">Внутри</span></td>
+            <td>Локальная экономия на конкретной операционной статье (6 часов на принятое заключение).</td>
+          </tr>
+          <tr>
+            <td><strong>U4 (логическая изоляция)</strong></td>
+            <td><strong>15–25%</strong> статьи<br>(0,0025–0,0042% выр.)</td>
+            <td>1–5% (капстатья)</td>
+            <td><span class="badge badge-red">Выше коридора</span></td>
+            <td>Это не оптимизация зрелой статьи, а <strong>greenfield-архитектура</strong> до постройки ЦОД. Кратная экономия — норма при согласии ЦБ.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="slide-note">
+        <span>Основание методологии: эффект портфеля изменений всегда меньше арифметической суммы из-за пересечений на общих шагах процесса.</span>
+        <span>07 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TRADE-OFFS -->
+    <section class="slide" data-title="Что ухудшается">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>08 / 11 · Риски и деградации (Trade-offs)</div>
+      </div>
+
+      <h2 class="slide-title">Что ухудшается при внедрении улучшений и цена компромиссов</h2>
+      <p class="slide-subtitle">Отказ от иллюзии «бесплатного ускорения»: каждый компромисс оцифрован в рублях и закрыт защитным механизмом</p>
+
+      <div class="grid-3" style="margin-bottom: 16px;">
+        <div class="card" style="border-top: 4px solid var(--crimson);">
+          <div class="card-title">
+            <span>1. Скорость vs Контроль</span>
+            <span class="badge badge-red">8–16 млн ₽/год</span>
+          </div>
+          <p style="font-size: 12.8px; color: var(--text-secondary); margin-bottom: 10px;">
+            Ускоренный fast-track (U1/U2) снижает глубину индивидуальной проверки: есть риск отнести нестандартный контракт к типовым.
+          </p>
+          <div class="callout callout-alert" style="padding: 9px 11px; margin-bottom: 10px; font-size: 12px;">
+            <strong>Оценка ущерба:</strong> прогноз ошибки классификации <strong>8%</strong> (порог ≤5%) на 20 изм./год = 1,6 сбоя × 5–10 млн ₽ (простой, юр. разбор) = <strong>8–16 млн ₽/год</strong>.
+          </div>
+          <ul class="clean green-dots" style="font-size: 12px;">
+            <li><strong>Страховка:</strong> жёсткий чек-лист стандартных схем, выборочный аудит 20 кейсов/квартал, отмена fast-track при ошибках &gt;10%.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #d97706;">
+          <div class="card-title">
+            <span>2. Экономия vs Устойчивость</span>
+            <span class="badge badge-amber">0,05–0,2 млн ₽/год</span>
+          </div>
+          <p style="font-size: 12.8px; color: var(--text-secondary); margin-bottom: 10px;">
+            Логическая изоляция (U4) вместо физического ЦОД делает контуры зависимыми от безошибочности общей конфигурации ГПН ИТО.
+          </p>
+          <div class="callout callout-amber" style="padding: 9px 11px; margin-bottom: 10px; font-size: 12px;">
+            <strong>Оценка ущерба:</strong> сбой конфигурации останавливает оба контура: 1–3 дн × 50 тыс. ₽ × 10 чел. = <strong>0,5–1,5 млн ₽/инц.</strong> (при вероятности 10–15%/год).
+          </div>
+          <ul class="clean green-dots" style="font-size: 12px;">
+            <li><strong>Страховка:</strong> Data Segregation Gate, 100%-ная сверка сервисных УЗ (устранение текущего пропуска), пре-консультация в ЦБ РФ.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--blue-600);">
+          <div class="card-title">
+            <span>3. Гибкость и нагрузка на AI</span>
+            <span class="badge badge-blue">25–35% брака AI</span>
+          </div>
+          <p style="font-size: 12.8px; color: var(--text-secondary); margin-bottom: 10px;">
+            Предварительно одобренные схемы покрывают только известные шоки; нестандартные случаи сохраняют длинный цикл CAB.
+          </p>
+          <div class="callout callout-blue" style="padding: 9px 11px; margin-bottom: 10px; font-size: 12px;">
+            <strong>Эффект на ФОТ:</strong> в первый месяц по новым юрисдикциям ожидается всплеск отклонённых черновиков AI до <strong>25–35%</strong> (норма ≤30%), что вызывает повторные проверки (+2 ч).
+          </div>
+          <ul class="clean green-dots" style="font-size: 12px;">
+            <li><strong>Страховка:</strong> повторные проверки уже вычтены в расчёте U2; в пилот включается реальный сложный случай для проверки границ применимости.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-navy">
+        <strong>Главный риск-приоритет:</strong> наибольший урон бизнесу несут не миллионные издержки на исправление конфигурации, а риск <strong>отзыва лицензии или запрета ЦБ РФ</strong> при неполноте «Карты границы данных» (текущее покрытие без доработки агента — 70–92%, целевое — 100%).
+      </div>
+
+      <div class="slide-note">
+        <span>Все защитные метрики (K1–K4) снабжены контр-механизмами аудита, исключающими формальное «подкручивание» показателей.</span>
+        <span>08 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: PILOT PLAN -->
+    <section class="slide" data-title="План пилота">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>09 / 11 · План пилота на реальных пользователях</div>
+      </div>
+
+      <h2 class="slide-title">План 2-месячного пилота, контрольный прогноз и критерии остановки</h2>
+      <p class="slide-subtitle">Проверка ключевых допущений на 1–2 экспортных направлениях до выделения полного бюджета масштабирования</p>
+
+      <div class="grid-12-8" style="margin-bottom: 14px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 30%;">Параметр пилота</th>
+              <th style="width: 70%;">Дизайн и целевые значения</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Рандомизация и группы</strong></td>
+              <td><strong>Тест:</strong> 1–2 экспортных направления (стандартные схемы, AI-черновик, релиз раз в неделю).<br><strong>Контроль:</strong> 1–2 сопоставимых направления на текущем процессе (CAB, релиз раз в месяц).</td>
+            </tr>
+            <tr>
+              <td><strong>Длительность и выборка</strong></td>
+              <td><strong>2 месяца</strong>; минимум 1 инцидент на группу + обязательное включение минимум одного сложного повторного случая («снежный ком»).</td>
+            </tr>
+            <tr>
+              <td><strong>Основная метрика (M1)</strong></td>
+              <td>Время смены схемы расчётов: снижение с 23 до <strong>≤6 раб. дней</strong> при контроле ≥15 дней.</td>
+            </tr>
+            <tr>
+              <td><strong>Защитные метрики</strong></td>
+              <td>Полнота «Карты границы данных» (M4) = <strong>100%</strong> (включая сервисные УЗ); отклонения AI (M5) ≤<strong>30%</strong>; ошибочный fast-track (K4) ≤<strong>5%</strong>; DORA неудач Edge ≤<strong>15%</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Владельцы данных</strong></td>
+              <td>Руководитель трейдингового подразделения (M1), риск-офицер лицензируемого контура (M4).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="card">
+            <div class="card-title">
+              <span>Контрольный прогноз на 1-й месяц</span>
+              <span class="badge badge-blue">Интервал ±9%</span>
+            </div>
+            <ul class="clean" style="font-size: 12.2px;">
+              <li><strong>M1 (срок смены схемы):</strong> 6–8 раб. дн. (медиана 7; ±9% от ошибки калибровки модели 2 дн. на 2 инцидентах).</li>
+              <li><strong>M4 (полнота карты):</strong> 95–100% после доработки агента 2.</li>
+              <li><strong>M5 (отклонённые AI):</strong> 25–35% (стартовый всплеск).</li>
+              <li><strong>M7 (годовая смета):</strong> 520–560 млн ₽ (учёт «Киберпротект»).</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-alert" style="padding: 12px 14px;">
+            <div style="font-weight: 700; color: var(--crimson); margin-bottom: 6px; font-size: 13px;">Жёсткие критерии остановки пилота</div>
+            <ul class="clean red-dots" style="font-size: 12px;">
+              <li><strong>M4 &lt; 90%</strong> после доработки агента → вернуть агента 2.</li>
+              <li><strong>Инцидент с отчётом в ЦБ РФ</strong> → стоп изменений, аудит IAM.</li>
+              <li><strong>M1 &gt; 15 дн.</strong> два месяца подряд (или &gt;10 дн. через мес.) → стоп.</li>
+              <li><strong>Ошибочный fast-track &gt; 10%</strong> → возврат всех схем в CAB.</li>
+              <li><strong>Смета P90 &gt; 560 млн ₽</strong> (+20%) → стоп переноса экономии.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-note">
+        <span>Перцентиль M1 в отчётности для руководства показывается вместе с медианой (текущий p90 = 23 дня), чтобы среднее не скрывало отстающие направления.</span>
+        <span>09 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: BUDGET & DECISION -->
+    <section class="slide" data-title="Бюджет и решение">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>10 / 11 · Единый бюджет и запрашиваемое решение</div>
+      </div>
+
+      <h2 class="slide-title">Полная смета, сценарии окупаемости и решение для руководства</h2>
+      <p class="slide-subtitle">В смету включены ранее неучтённые статьи (лицензии «Киберпротект», инструменты агентов, ФОТ сопровождения и 10%-й резерв)</p>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="card">
+          <div class="card-title">
+            <span>Единая смета Года 1: 405 млн ₽ (110 + 295)</span>
+            <span class="badge badge-blue">Прозрачные статьи</span>
+          </div>
+          <table class="data-table" style="font-size: 11.8px;">
+            <thead>
+              <tr>
+                <th>Статья затрат</th>
+                <th style="width: 90px;">Млн ₽</th>
+                <th>Состав / обоснование</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Стандартные схемы и чек-лист</td>
+                <td><strong>40</strong> (раз.)</td>
+                <td>2 чел.-мес. ИТАТ + юр. экспертиза</td>
+              </tr>
+              <tr>
+                <td>Интеграция агента 1 (комплаенс)</td>
+                <td><strong>25</strong> (раз.)</td>
+                <td>Лицензии + настройка под трекер</td>
+              </tr>
+              <tr>
+                <td>Интеграция агента 2 (карта IAM)</td>
+                <td><strong>30</strong> (раз.)</td>
+                <td>Лицензии + доработка под сервисные УЗ</td>
+              </tr>
+              <tr>
+                <td>Перенос данных и обучение</td>
+                <td><strong>15</strong> (раз.)</td>
+                <td>Трейдинг + ИТАТ (<strong>итого разовые: 110</strong>)</td>
+              </tr>
+              <tr>
+                <td>Лицензии «Киберпротект» (IAM/шифр.)</td>
+                <td><strong>120</strong>/год</td>
+                <td>Ранее не входили в базу 450–510 млн ₽</td>
+              </tr>
+              <tr>
+                <td>Инструменты агентов + ФОТ карты</td>
+                <td><strong>75</strong>/год</td>
+                <td>30 (лицензии агентов) + 45 (риск-офицер, ИБ)</td>
+              </tr>
+              <tr>
+                <td>Инфраструктура, мониторинг + резерв</td>
+                <td><strong>100</strong>/год</td>
+                <td>80 (поддержка изоляции) + 20 (резерв 10%)</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top: 8px; font-size: 11.5px; color: var(--text-secondary); display: flex; justify-content: space-between;">
+            <span><strong>Перцентили сметы (M7):</strong> P10 = 405 млн ₽</span>
+            <span>P50 = <strong>510 млн ₽</strong> (с резервом)</span>
+            <span style="color: var(--crimson);">P90 = <strong>560 млн ₽</strong> (стоп-порог)</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="card">
+            <div class="card-title">
+              <span>Окупаемость по сценариям</span>
+              <span class="badge badge-green">2–14 мес. базово</span>
+            </div>
+            <table class="data-table" style="font-size: 11.8px;">
+              <thead>
+                <tr>
+                  <th>Сценарий</th>
+                  <th>Затраты, млн</th>
+                  <th>Эффект/год</th>
+                  <th>Окупаемость</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td><strong>Ожидаемый (базовый)</strong></td>
+                  <td>110 + 295/год</td>
+                  <td>0,32–2,4 млрд ₽</td>
+                  <td><strong>2–14 мес.</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>С хвостовым риском U5</strong></td>
+                  <td>110 + 295/год</td>
+                  <td>6,1 млрд ₽</td>
+                  <td><strong>~1 мес.</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Пессимистичный</strong></td>
+                  <td>110 + 345/год</td>
+                  <td>0,15–0,32 млрд ₽</td>
+                  <td><strong>2–3 года</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout-green" style="flex: 1;">
+            <div style="font-weight: 700; color: var(--emerald); margin-bottom: 6px; font-size: 13.5px;">Что просим утвердить сегодня</div>
+            <ul class="clean green-dots" style="font-size: 12.2px;">
+              <li><strong>1. Финансирование старта:</strong> выделить <strong>110 млн ₽</strong> разовых затрат на 2-месячный пилот (при P50 сметы контура ≤510 млн ₽).</li>
+              <li><strong>2. Назначение владельцев:</strong> закрепить границу Core/Edge за руководителем трейдинга, дирекцией ИТАТ и риск-офицером.</li>
+              <li><strong>3. Выход в Банк России:</strong> согласовать предварительную консультацию с пакетом «Карта границы данных» до масштабирования изоляции.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-note">
+        <span>Дорожная карта: Мес. 0 (замер баз и доработка агента 2) → Мес. 1 (старт пилота и запрос в ЦБ) → Мес. 2 (оценка M1/M4 и решение о масштабе).</span>
+        <span>10 / 11</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: BACKUP (PROVENANCE & -50% BUDGET) -->
+    <section class="slide" data-title="Допущения и бюджет −50%">
+      <div class="slide-top">
+        <div class="brand"><span class="brand-dot"></span>ПАО «Газпром нефть»</div>
+        <div>11 / 11 · Приложение: происхождение цифр и сценарий «Бюджет −50%»</div>
+      </div>
+
+      <h2 class="slide-title">Прозрачность цифр (реестр допущений) и план при урезании бюджета вдвое</h2>
+      <p class="slide-subtitle">Разграничение публичных фактов, расчётных допущений и антикризисный сценарий на ~200 млн ₽</p>
+
+      <div class="grid-12-8">
+        <div class="card">
+          <div class="card-title">
+            <span>Происхождение ключевых цифр проекта</span>
+            <span class="badge badge-gray">Верификация</span>
+          </div>
+          <table class="data-table" style="font-size: 11.4px;">
+            <thead>
+              <tr>
+                <th>Показатель</th>
+                <th>Источник / откуда оценка</th>
+                <th>Уверенность</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>3,607 трлн ₽; 130,72 млн т; 90%+ ПО</td>
+                <td>Отчётность МСФО 2025 г. и публичные заявления руководства</td>
+                <td><span class="badge badge-green">Высокая</span></td>
+              </tr>
+              <tr>
+                <td>База 1,233 трлн ₽ (47,4 млрд/нед)</td>
+                <td>Сегментная отчётность Группы «Газпром» 1П2026 (взята как прокси-допущение)</td>
+                <td><span class="badge badge-red">Низкая</span></td>
+              </tr>
+              <tr>
+                <td>Сроки 23 → 6 дн и частота 1–2/год</td>
+                <td>Реконструкция хронологии 2 реальных инцидентов + регламент CAB/релизов</td>
+                <td><span class="badge badge-red">Низкая</span></td>
+              </tr>
+              <tr>
+                <td>Доля контрагента 2–5% / ставка 12%</td>
+                <td>Допущение по диверсификации базы; ставка привязана к ключевой ставке ЦБ</td>
+                <td><span class="badge badge-amber">Низкая–ср.</span></td>
+              </tr>
+              <tr>
+                <td>DORA (15–20% / 10–15%)</td>
+                <td>Отраслевой бенчмарк «средний исполнитель» (нет внутренних данных)</td>
+                <td><span class="badge badge-red">Низкая</span></td>
+              </tr>
+              <tr>
+                <td>Смета (110 + 295 = 405 млн ₽)</td>
+                <td>Модель от факта сокращения на треть с добавлением лицензий «Киберпротект»</td>
+                <td><span class="badge badge-red">Низкая</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="border-top: 4px solid var(--blue-600);">
+          <div class="card-title">
+            <span>Сценарий «Бюджет −50%» (~200 млн ₽)</span>
+            <span class="badge badge-amber">Модульный план</span>
+          </div>
+          <p style="font-size: 12.2px; color: var(--text-secondary); margin-bottom: 10px;">
+            Бюджет не режется пропорционально: отсекается AI-автоматизация второго порядка, но сохраняется ядро процессного ускорения.
+          </p>
+          <ul class="clean green-dots" style="margin-bottom: 10px; font-size: 12.2px;">
+            <li><strong>Оставляем (приоритет 1):</strong> перечень 5–10 стандартных схем (40 млн), еженедельный релиз Edge, Data Segregation Gate и сборку «Карты границы данных» скриптом IAM без AI-агента.</li>
+            <li><strong>Замораживаем (приоритет 2):</strong> AI-агент комплаенса (−25 млн разовых и лицензии) и промышленный контур финсервиса (120 млн «Киберпротект» + 80 млн инфра переносятся до ответа ЦБ РФ).</li>
+          </ul>
+          <div class="callout callout-blue" style="font-size: 12px; padding: 10px 12px;">
+            <strong>Результат при −50%:</strong> цикл смены расчётов всё равно сокращается <strong>с 23 до ~7–8 раб. дней</strong> (сохраняется <strong>~85% эффекта U1</strong> на выручку за счёт отмены CAB и месячного релиза).
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-note">
+        <span>Все допущения с низкой уверенностью подлежат закрытию по факту 2-месячного пилота и внутренней сверки с финансовым блоком.</span>
+        <span>11 / 11</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- CONTROLS BAR -->
+<div class="controls">
+  <div class="ctrl-group">
+    <button class="nav-btn" id="prevBtn">← Назад</button>
+    <button class="nav-btn" id="nextBtn">Вперёд →</button>
+    <span id="slideCounter" style="margin-left: 8px; font-weight: 600;">01 / 11</span>
+  </div>
+
+  <div class="slide-dots" id="slideDots"></div>
+
+  <div class="ctrl-group">
+    <button class="nav-btn" id="overviewBtn" title="Клавиша G">Сетка (G)</button>
+    <button class="nav-btn" id="printBtn" title="Печать или экспорт в PDF">PDF / Печать</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const deck = document.getElementById('deck');
+  const counter = document.getElementById('slideCounter');
+  const dotsContainer = document.getElementById('slideDots');
+  let current = 0;
+
+  function scaleDeck() {
+    if (document.body.classList.contains('overview-mode')) {
+      deck.style.transform = 'none';
+      return;
+    }
+    const wrapper = document.querySelector('.stage-wrapper');
+    const pad = 24;
+    const availW = wrapper.clientWidth - pad;
+    const availH = wrapper.clientHeight - pad;
+    const scale = Math.min(availW / 1280, availH / 720, 1.35);
+    deck.style.transform = `scale(${scale})`;
+  }
+
+  function renderDots() {
+    dotsContainer.innerHTML = '';
+    slides.forEach((s, idx) => {
+      const d = document.createElement('div');
+      d.className = 'dot' + (idx === current ? ' active' : '');
+      d.title = `${idx + 1}. ${s.dataset.title || ''}`;
+      d.onclick = () => goTo(idx);
+      dotsContainer.appendChild(d);
+    });
+  }
+
+  function goTo(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+    counter.textContent = `${String(current + 1).padStart(2, '0')} / ${slides.length}`;
+    renderDots();
+    if (document.body.classList.contains('overview-mode')) {
+      document.body.classList.remove('overview-mode');
+      scaleDeck();
+    }
+  }
+
+  document.getElementById('prevBtn').onclick = () => goTo(current - 1);
+  document.getElementById('nextBtn').onclick = () => goTo(current + 1);
+  document.getElementById('overviewBtn').onclick = () => {
+    document.body.classList.toggle('overview-mode');
+    scaleDeck();
+  };
+  document.getElementById('printBtn').onclick = () => {
+    if (document.body.classList.contains('overview-mode')) {
+      document.body.classList.remove('overview-mode');
+      scaleDeck();
+    }
+    window.print();
+  };
+
+  slides.forEach((s, idx) => {
+    s.addEventListener('click', () => {
+      if (document.body.classList.contains('overview-mode')) {
+        goTo(idx);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key.toLowerCase() === 'g') {
+      document.body.classList.toggle('overview-mode');
+      scaleDeck();
+    } else if (e.key === 'Home') {
+      goTo(0);
+    } else if (e.key === 'End') {
+      goTo(slides.length - 1);
+    }
+  });
+
+  window.addEventListener('resize', scaleDeck);
+  renderDots();
+  scaleDeck();
+</script>
+</body>
+</html>
